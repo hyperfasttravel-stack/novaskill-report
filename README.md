@@ -18,6 +18,6 @@ Google Таблица: https://docs.google.com/spreadsheets/d/1yEy4iq8QCpvnYcbRs
 
 ## 🚀 Как запустить
 1. Склонируйте репозиторий:
-   git clone https://github.com
+   git clone [https://github.com](https://github.com/hyperfasttravel-stack/novaskill-report/tree/main)
  
 2. Откройте `index.html` в браузере или опубликуйте через GitHub Pages.
