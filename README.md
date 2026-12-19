@@ -15,3 +15,9 @@ Google Таблица: https://docs.google.com/spreadsheets/d/1yEy4iq8QCpvnYcbRs
   <img src="screenshots/3.PNG" width="250" />
   <img src="screenshots/4.PNG" width="250" />
 </p>
+
+## 🚀 Как запустить
+1. Склонируйте репозиторий:
+   git clone https://github.com
+ 
+2. Откройте `index.html` в браузере или опубликуйте через GitHub Pages.
