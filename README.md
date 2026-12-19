@@ -10,8 +10,8 @@ Google Таблица: https://docs.google.com/spreadsheets/d/1yEy4iq8QCpvnYcbRs
 ## 📸 Скриншоты интерфейса
 
 <p align="center">
-  <img src="screenshots/IMG_20261211_174544.jpg" width="250" />
-  <img src="screenshots/IMG_20261211_174551.jpg" width="250" />
-  <img src="screenshots/IMG_20261211_174544.jpg" width="250" />
-  <img src="screenshots/IMG_20261211_174551.jpg" width="250" />
+  <img src="screenshots/1.PNG" width="250" />
+  <img src="screenshots/2.PNG" width="250" />
+  <img src="screenshots/3.PNG" width="250" />
+  <img src="screenshots/4.PNG" width="250" />
 </p>
