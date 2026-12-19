@@ -8,11 +8,26 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
+        html {
+            background-color: #020617 !important;
+            height: 100%;
+            overscroll-behavior: none;
+        }
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top left, #0f172a, #020617);
+            background-color: #020617 !important;
+            background-image: radial-gradient(circle at top left, #0f172a, #020617 60%) !important;
+            background-attachment: fixed;
             color: #f8fafc;
+            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
+            overscroll-behavior-y: none;
+        }
+        @supports (-webkit-touch-callout: none) {
+            html, body {
+                background-color: #020617 !important;
+            }
         }
         .glass {
             background: rgba(30, 41, 59, 0.45);
@@ -281,7 +296,6 @@
         function updateStaffCalculator(val) {
             const mgrs = parseInt(val);
             document.getElementById('mgr-count-label').innerText = mgrs;
-            // 48 часов полезной работы / кол-во менеджеров в смене
             const load = (48 / mgrs).toFixed(1);
             document.getElementById('load-per-mgr').innerText = load + ' ч';
 
@@ -290,11 +304,14 @@
                 statusEl.innerText = 'Дефицит (перегруз)';
                 statusEl.className = 'text-lg font-extrabold mt-1 text-rose-400';
             } else if (load > 7) {
-                statusEl.innerText = 'На пределе (баланс)';
+                statusEl.innerText = 'Баланс (на пределе)';
                 statusEl.className = 'text-lg font-extrabold mt-1 text-amber-400';
-            } else {
-                statusEl.innerText = 'Резерв (профицит)';
+            } else if (mgrs >= 10) {
+                statusEl.innerText = 'Резерв (пики/отпуска)';
                 statusEl.className = 'text-lg font-extrabold mt-1 text-emerald-400';
+            } else {
+                statusEl.innerText = 'Оптимально';
+                statusEl.className = 'text-lg font-extrabold mt-1 text-cyan-300';
             }
         }
 
