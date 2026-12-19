@@ -1,18 +1,16 @@
-import os
 import re
+import asyncio
 import aiohttp
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
 from aiogram.types import Message
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "ВСТАВЬ_ТОКЕН_СЮДА")
-GOOGLE_SCRIPT_URL = os.environ.get(
-    "GOOGLE_SCRIPT_URL",
-    "https://script.google.com/macros/s/AKfycbxeWxyoSFPCNJQFDGYIHK3ZfT2sjlaSG-pVWDQx11iTyGAlc9J6cCxztY65i_omf4OGEA/exec"
-)
+BOT_TOKEN = "ВСТАВЬ_СЮДА_ПОЛНЫЙ_ТОКЕН"
+GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeWxyoSFPCNJQFDGYIHK3ZfT2sjlaSG-pVWDQx11iTyGAlc9J6cCxztY65i_omf4OGEA/exec"
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
+
 EMAIL_REGEX = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
 
 @dp.message(CommandStart())
@@ -23,8 +21,8 @@ async def start(message: Message):
 async def handle_email(message: Message):
     text = (message.text or "").strip()
     if re.match(EMAIL_REGEX, text):
-        async with aiohttp.ClientSession() as session:
-            async with session.post(GOOGLE_SCRIPT_URL, json={"email": text}) as resp:
+        async with aiohttp.ClientSession() as http_session:
+            async with http_session.post(GOOGLE_SCRIPT_URL, json={"email": text}) as resp:
                 if resp.status == 200:
                     await message.answer(f"✅ Email {text} успешно добавлен в таблицу!")
                 else:
@@ -35,6 +33,10 @@ async def handle_email(message: Message):
 async def main():
     await dp.start_polling(bot)
 
-if __name__ == "__main__":
-    import asyncio
+import nest_asyncio
+nest_asyncio.apply()
+
+try:
+    asyncio.get_event_loop().run_until_complete(main())
+except RuntimeError:
     asyncio.run(main())
