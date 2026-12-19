@@ -5,7 +5,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
 from aiogram.types import Message
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "9231107158:AAFBgFEjC10aZtsSNmX28JMJvtCPfrnqhIE")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "ВСТАВЬ_ТОКЕН_СЮДА")
 GOOGLE_SCRIPT_URL = os.environ.get(
     "GOOGLE_SCRIPT_URL",
     "https://script.google.com/macros/s/AKfycbxeWxyoSFPCNJQFDGYIHK3ZfT2sjlaSG-pVWDQx11iTyGAlc9J6cCxztY65i_omf4OGEA/exec"
